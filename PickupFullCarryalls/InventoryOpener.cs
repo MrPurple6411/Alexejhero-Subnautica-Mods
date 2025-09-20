@@ -44,7 +44,7 @@ public static class InventoryOpener
             LastOpenedContainer = container;
         }
 
-        Object.FindObjectOfType<GameInput>().StartCoroutine(ResetCursor(cursorPosition));
+    Player.main.StartCoroutine(ResetCursor(cursorPosition));
     }
 
     public static bool Condition(InventoryItem item)
