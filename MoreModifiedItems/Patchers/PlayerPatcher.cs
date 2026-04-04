@@ -18,6 +18,23 @@ internal static class PlayerPatcher
     [HarmonyPatch(nameof(Player.Start)), HarmonyPostfix]
     internal static void Player_Start_Postfix(Player __instance)
     {
+        // Unsubscribe from previous session's events to prevent double-firing
+        if (Container != null)
+        {
+            Container.onAddItem -= OnAddItem;
+            Container.onRemoveItem -= OnRemoveItem;
+        }
+        if (Equipment != null)
+        {
+            Equipment.onEquip -= OnEquip;
+            Equipment.onUnequip -= OnUnequip;
+        }
+
+        // Reset state — sources and equipped must be cleared on every load,
+        // otherwise static fields accumulate duplicates across sessions.
+        sources.Clear();
+        equipped = false;
+
         OxygenManager = __instance.oxygenMgr;
         Container = Inventory.main.container;
         Equipment = Inventory.main.equipment;
